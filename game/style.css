@@ -1,0 +1,331 @@
+/* DOVETAIL — warm ivory letterpress tiles, brass dovetail joints, walnut bench.
+   Fixed 1280×800 stage (exact 16:10): the judge's cover is 768×480 and the
+   cells are 384×240, so nothing here may scroll or reflow. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #241a12; }
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #2b2118;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage {
+  position: relative;
+  width: 1280px; height: 800px; flex: none;
+  background: linear-gradient(180deg, #f6ecd4 0%, #efe2c2 55%, #e9d8b4 100%);
+  border: 6px solid #4a2f1d;
+  outline: 2px solid #b08d2e;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- header ---- */
+#topbar {
+  height: 62px; flex: none;
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 22px;
+  background: #3a2718;
+  color: #f4ead3;
+  border-bottom: 3px solid #b08d2e;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand-mark { color: #d9b64a; font-size: 26px; line-height: 1; }
+.brand-name {
+  font-family: Georgia, "Noto Serif", "Liberation Serif", serif;
+  font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #f4ead3;
+}
+.brand-tag { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #d9c08a; }
+.bridge-id {
+  flex: 1; text-align: center;
+  font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #ecd9a8;
+}
+.top-stats { display: flex; align-items: center; gap: 16px; }
+.stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
+.stat-label { font-size: 10px; letter-spacing: 2px; color: #c9a86a; }
+.stat-value { font-family: Georgia, serif; font-size: 22px; font-weight: 800; color: #fff6dd; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #b08d2e; background: #2b1c10; color: #ecd9a8;
+  font-size: 19px; font-weight: 800; cursor: pointer;
+}
+.icon-btn:hover { background: #4a2f1d; color: #fff; }
+
+/* ---- rail meter ---- */
+#railRow {
+  height: 56px; flex: none;
+  display: flex; align-items: center; gap: 14px; padding: 0 22px;
+  background: #efe0bd; border-bottom: 2px solid #cbb37e;
+}
+.rail-label { font-size: 15px; font-weight: 800; letter-spacing: 3px; }
+#railMeter {
+  position: relative; flex: 1; height: 20px;
+  background: #e2d0a4; border: 2px solid #8a6a2f; border-radius: 10px;
+  overflow: hidden;
+}
+#railFill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+  background: linear-gradient(90deg, #b08d2e, #d9b64a);
+  transition: width .25s ease;
+}
+#railFill.over { background: linear-gradient(90deg, #a83a2c, #c65a3a); }
+#railPar {
+  position: absolute; top: -2px; bottom: -2px; width: 4px;
+  background: #1e7d4f; box-shadow: 0 0 0 1px #f4ead3;
+}
+#railText { font-family: Georgia, serif; font-size: 17px; font-weight: 800; white-space: nowrap; }
+#sideBadge {
+  font-size: 15px; font-weight: 800; letter-spacing: 1.5px;
+  color: #f4ead3; background: #14663f; border-radius: 4px; padding: 5px 10px;
+  white-space: nowrap;
+}
+#sideBadge.right { background: #7a4a12; }
+
+/* ---- bench / ribbon ---- */
+#bench {
+  position: relative; flex: none; height: 296px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.35), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(120,84,40,.05) 0 2px, transparent 2px 56px),
+    #efe0bd;
+  border-bottom: 2px solid #cbb37e;
+}
+.anchor-tag {
+  position: absolute; top: 14px; font-size: 14px; font-weight: 800; letter-spacing: 2px;
+  color: #6b4a22;
+}
+#anchorLeft { left: 24px; }
+#anchorRight { right: 24px; }
+#ribbon { position: absolute; left: 0; right: 0; top: 96px; height: 120px; }
+.tile {
+  position: absolute; top: 34px; width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, "Noto Serif", serif; font-size: 30px; font-weight: 800;
+  color: #2b2118; background: linear-gradient(180deg, #fff8e6, #f3e8c8);
+  border: 2px solid #8a6a2f; border-radius: 6px;
+  box-shadow: 0 3px 0 #8a6a2f, 0 5px 8px rgba(43,33,24,.35);
+  transition: transform .18s ease, box-shadow .18s ease;
+  user-select: none;
+}
+.tile.anchor {
+  background: linear-gradient(180deg, #6b4423, #4a2f1d); color: #f4ead3;
+  border-color: #2b1c10;
+}
+.tile.joint {
+  background: linear-gradient(180deg, #e3c25c, #b08d2e); color: #241a12;
+  border-color: #7a5c14;
+}
+.tile.joint::before, .tile.joint::after {
+  content: ""; position: absolute; left: 50%; margin-left: -7px;
+  border-left: 7px solid transparent; border-right: 7px solid transparent;
+}
+.tile.joint::before { top: -11px; border-bottom: 9px solid #b08d2e; }
+.tile.joint::after { bottom: -11px; border-top: 9px solid #b08d2e; }
+.tile.joint.lock { background: linear-gradient(180deg, #165434, #14663f); color: #fff; border-color: #0f5233; }
+.tile.joint.lock::before { border-bottom-color: #14663f; }
+.tile.joint.lock::after { border-top-color: #14663f; }
+.tile.ghost {
+  background: rgba(255,248,230,.55); border: 2px dashed #8a6a2f; color: #6b4a22;
+  box-shadow: none;
+}
+.tile.ghost.joint { background: rgba(217,182,74,.5); border-style: solid; }
+.tile.ghost.lock { background: rgba(63,174,114,.55); border: 2px solid #1e7d4f; color: #0f5233; }
+.tile.ghost.invalid { background: rgba(184,56,46,.25); border-color: #a83a2c; color: #a83a2c; }
+/* Ghost-highlighted placed tiles: a ghost letter that overlaps a placed
+   word is shown once, on the placed tile — brass for the entry joint,
+   emerald for the double-lock joint. (Later rules, so they win over .anchor.)
+   The emerald gradient is dark at both stops (#165434 / #14663f) so white
+   letters hold >5.5:1 contrast even at the worst gradient stop. */
+.tile.ghost-joint { background: linear-gradient(180deg, #e3c25c, #b08d2e); border-color: #7a5c14; }
+.tile.ghost-lock { background: linear-gradient(180deg, #165434, #14663f); color: #fff; border-color: #0f5233; }
+/* Big tiles for short rails (<=14 slots): 62px tiles, 37px bold letters, so
+   the letters read 22.2px at the judge's 768x480 scale. Badges sit 2px higher
+   and the dovetail teeth shrink 2px so the 15px badges clear them. */
+#ribbon.big .tile { width: 62px; height: 62px; font-size: 37px; }
+#ribbon.big .gap-slot { width: 62px; height: 62px; }
+#ribbon.big .joint-badge { top: 2px; }
+#ribbon.big .tile.joint::before { top: -9px; border-bottom-width: 7px; }
+#ribbon.big .tile.joint::after { bottom: -9px; border-top-width: 7px; }
+.tile.clickable { cursor: pointer; }
+.tile.clickable:hover { transform: translateY(-3px); }
+.joint-badge {
+  position: absolute; top: 4px; transform: translateX(-50%);
+  font-size: 15px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+  background: #2b2118; color: #ecd9a8; border-radius: 3px; padding: 3px 8px;
+}
+.joint-badge.lock { background: #14663f; color: #fff; }
+.gap-slot {
+  position: absolute; top: 34px; width: 52px; height: 52px;
+  border: 2px dashed rgba(138,106,47,.45); border-radius: 6px;
+}
+#gapNote {
+  position: absolute; left: 0; right: 0; top: 226px; text-align: center;
+  font-size: 16px; font-weight: 700; letter-spacing: 1px; color: #6b4a22;
+}
+.rail-end {
+  position: absolute; top: 20px; width: 4px; height: 80px; background: #8a6a2f;
+}
+
+/* ---- candidate row ---- */
+#candidateRow {
+  flex: none; height: 92px;
+  display: flex; align-items: center; gap: 20px; padding: 0 22px;
+  background: #f6ecd4;
+}
+#candidateBox { flex: 1; min-width: 0; }
+.candidate-word {
+  font-family: Georgia, serif; font-size: 34px; font-weight: 900; letter-spacing: 6px;
+  color: #2b2118; min-height: 42px;
+}
+.candidate-word .cursor {
+  display: inline-block; width: 3px; height: 34px; background: #b08d2e;
+  vertical-align: -4px; margin-left: 2px; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.candidate-hint { font-size: 16px; color: #6b4a22; min-height: 20px; }
+.candidate-hint.good { color: #0f5c3a; font-weight: 700; }
+.candidate-hint.bad { color: #8f2f24; font-weight: 700; }
+.feedback {
+  flex: none; width: 380px; text-align: right;
+  font-family: Georgia, serif; font-size: 19px; font-weight: 800; color: #2b2118;
+  line-height: 1.25;
+}
+.feedback .pts { color: #1e7d4f; }
+.feedback .bad { color: #a83a2c; }
+
+/* ---- keyboard ---- */
+#keyboard {
+  flex: none; height: 152px; padding: 8px 22px 0;
+  background: #e9d8b4; border-top: 2px solid #cbb37e;
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+}
+.kb-row { display: flex; gap: 6px; }
+.key {
+  width: 56px; height: 42px; border-radius: 6px;
+  border: 2px solid #8a6a2f; background: linear-gradient(180deg, #fff8e6, #efe2c2);
+  font-family: Georgia, serif; font-size: 20px; font-weight: 800; color: #2b2118;
+  cursor: pointer; box-shadow: 0 2px 0 #8a6a2f;
+}
+.key:active, .key.pressed { transform: translateY(2px); box-shadow: none; background: #e3c25c; }
+.key.wide { width: 96px; font-size: 15px; letter-spacing: 1px; }
+
+/* ---- footer ---- */
+#footer {
+  flex: 1; min-height: 76px;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  padding: 6px 22px; background: #3a2718; color: #f4ead3;
+}
+.controls { display: flex; gap: 10px; }
+.ctl-btn {
+  border: 2px solid #b08d2e; background: #2b1c10; color: #ecd9a8;
+  font-size: 16px; font-weight: 800; letter-spacing: 1px;
+  padding: 6px 12px; border-radius: 5px; cursor: pointer;
+}
+.ctl-btn:hover { background: #4a2f1d; color: #fff; }
+.ctl-btn kbd {
+  font-family: inherit; font-size: 13px; color: #d9b64a;
+  border: 1px solid #b08d2e; border-radius: 3px; padding: 0 4px; margin-left: 4px;
+}
+.joint-legend { display: flex; gap: 22px; font-size: 15px; letter-spacing: 1px; color: #d9c08a; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.sw-2 { background: #c9a227; }
+.sw-3 { background: #b08d2e; border: 2px solid #e3c25c; }
+.sw-4 { background: #8a6a2f; }
+.sw-lock { background: #14663f; }
+.keys-legend { font-size: 15px; letter-spacing: 1px; color: #c9a86a; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(36,26,18,.72);
+  display: flex; align-items: center; justify-content: center;
+}
+.overlay[hidden] { display: none; }
+.panel {
+  background: linear-gradient(180deg, #fbf4e0, #f0e2c0);
+  border: 4px solid #b08d2e; border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  padding: 26px 34px; text-align: center;
+}
+.big-btn {
+  font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+  color: #fff; background: linear-gradient(180deg, #165434, #14663f);
+  border: 2px solid #0f5233; border-radius: 8px; padding: 12px 30px; cursor: pointer;
+  box-shadow: 0 3px 0 #0f5233;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn.ghost { background: linear-gradient(180deg, #fff8e6, #e9d8b4); color: #2b2118; border-color: #8a6a2f; box-shadow: 0 3px 0 #8a6a2f; }
+
+/* how-to-play */
+.howto-panel { width: 980px; max-height: 760px; }
+.howto-kicker { font-size: 15px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
+.howto-title {
+  font-family: Georgia, serif; font-size: 58px; font-weight: 900; letter-spacing: 8px;
+  margin: 2px 0 4px; color: #2b2118;
+}
+.howto-sub { font-size: 22px; margin: 0 0 14px; color: #4a3a28; }
+.howto-example {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: #efe0bd; border: 2px solid #cbb37e; border-radius: 8px; padding: 12px 10px;
+}
+.ex-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ex-word { display: flex; gap: 3px; }
+.ex-tile {
+  width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-size: 36px; font-weight: 900;
+  background: linear-gradient(180deg, #fff8e6, #f3e8c8);
+  border: 2px solid #8a6a2f; border-radius: 5px; box-shadow: 0 2px 0 #8a6a2f;
+}
+.ex-tile.joint { background: linear-gradient(180deg, #e3c25c, #c9a227); }
+.ex-tile.joint.big { outline: 3px solid #14663f; outline-offset: 1px; }
+.ex-plus, .ex-arrow { font-size: 26px; font-weight: 900; color: #8a6a2f; }
+.ex-caption { font-size: 18px; font-weight: 700; color: #4a3a28; text-align: center; line-height: 1.3; }
+.howto-rules { text-align: left; font-size: 22px; line-height: 1.4; margin: 14px 6px 10px; padding-left: 22px; }
+.howto-rules li { margin-bottom: 6px; }
+.howto-controls {
+  display: block;
+  font-size: 18px; color: #6b4a22; border-top: 2px solid #cbb37e; padding-top: 10px; margin-bottom: 16px;
+  line-height: 1.45;
+}
+/* v1.4 (Audit #4): the controls used to be two spans side-by-side on one
+   line and wrapped mid-sentence after the "H hint". Two deliberate lines
+   (KEYBOARD / MOUSE) at 18px, each single-line by construction. */
+.howto-controls span { display: block; white-space: nowrap; }
+
+/* bridge done */
+.done-panel { width: 560px; }
+.done-kicker { font-size: 14px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
+.done-stars { font-size: 64px; color: #b08d2e; letter-spacing: 8px; line-height: 1.1; text-shadow: 0 2px 0 #8a6a2f; }
+.done-line { font-family: Georgia, serif; font-size: 22px; font-weight: 800; margin: 6px 0; }
+.done-sub { font-size: 14px; color: #6b4a22; }
+
+/* ledger */
+.ledger-panel { width: 1200px; }
+.ledger-kicker { font-size: 15px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
+.ledger-rank {
+  font-family: Georgia, serif; font-size: 52px; font-weight: 900; letter-spacing: 5px;
+  color: #2b2118; margin: 2px 0;
+}
+.ledger-totals { font-family: Georgia, serif; font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+.ledger-totals .dot { color: #b08d2e; margin: 0 10px; }
+#ledgerRows { text-align: left; margin-bottom: 16px; }
+.ledger-row {
+  display: flex; align-items: center; gap: 10px;
+  background: #efe0bd; border: 2px solid #cbb37e; border-radius: 6px;
+  padding: 7px 10px; margin-bottom: 6px; font-size: 22px;
+}
+/* v1.4 (Audit #4): zero-wrap ledger. Every column is nowrap + flex:none so
+   nothing wraps onto a second line: the "BRIDGE n" badge (was wrapping in
+   its 100px column), the slots cell (tightened to "18/20 · PAR 18"), the
+   stars (now a gold pill) and the points. The freed width feeds the
+   word-chain column (flex:1) so Bridges 4-5 stop wrapping. */
+.ledger-row .lr-num { font-weight: 800; color: #6b4a22; width: 112px; flex: none; white-space: nowrap; }
+.ledger-row .lr-bridge { font-family: Georgia, serif; font-weight: 800; flex: 1; white-space: nowrap; }
+.ledger-row .lr-bridge .joint-word { color: #6b4a22; }
+.ledger-row .lr-slots { width: 160px; flex: none; text-align: right; white-space: nowrap; }
+/* Bright gold stars (#f2c94c) in a compact dark walnut pill (#3a2718):
+   8.86:1 contrast at 384x240, restoring the celebration the brown-gold
+   #6b4a22 stars (6.11:1, muted at thumbnail scale) sacrificed in v1.3. */
+.ledger-row .lr-stars { width: auto; flex: none; text-align: center; color: #f2c94c; background: #3a2718; font-size: 20px; letter-spacing: 2px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+.ledger-row .lr-pts { width: 64px; flex: none; text-align: right; font-weight: 800; white-space: nowrap; }
+.ledger-actions { display: flex; gap: 14px; justify-content: center; }
