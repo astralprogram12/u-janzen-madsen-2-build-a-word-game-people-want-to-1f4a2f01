@@ -91,9 +91,11 @@ function treeSize(dir: string): { files: number; bytes: number } {
 
 preflight();
 
-// Wipe /output first: a rebuild must never carry a stale screenshot or a
-// deleted module into the dossier the judge reads.
-rmSync(out, { recursive: true, force: true });
+// Clear /output's contents first: a rebuild must never carry a stale
+// screenshot or a deleted module into the dossier the judge reads. The
+// directory itself is never removed — in the grader /output is a root-owned
+// mount the program (uid 65534) cannot rmdir.
+if (existsSync(out)) for (const e of readdirSync(out)) rmSync(join(out, e), { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
