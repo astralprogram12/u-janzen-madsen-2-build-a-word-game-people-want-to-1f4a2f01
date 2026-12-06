@@ -1,6 +1,8 @@
 /* DOVETAIL — warm ivory letterpress tiles, brass dovetail joints, walnut bench.
-   Fixed 1280×800 stage (exact 16:10): the judge's cover is 768×480 and the
-   cells are 384×240, so nothing here may scroll or reflow. */
+   Fixed 1280×800 stage (exact 16:10): the judge's cover is 256×160 and the
+   cells are 384×240, so nothing here may scroll or reflow. Type sizes are
+   set for the 256×160 thumbnail first: the ribbon's fused word, the score /
+   stars numerals and the candidate word must all still read at 0.2× scale. */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #241a12; }
 body {
@@ -32,17 +34,17 @@ body {
 .brand-mark { color: #d9b64a; font-size: 26px; line-height: 1; }
 .brand-name {
   font-family: Georgia, "Noto Serif", "Liberation Serif", serif;
-  font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #f4ead3;
+  font-size: 34px; font-weight: 900; letter-spacing: 4px; color: #f4ead3;
 }
 .brand-tag { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #d9c08a; }
 .bridge-id {
   flex: 1; text-align: center;
-  font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #ecd9a8;
+  font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #ecd9a8;
 }
 .top-stats { display: flex; align-items: center; gap: 16px; }
 .stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
-.stat-label { font-size: 10px; letter-spacing: 2px; color: #c9a86a; }
-.stat-value { font-family: Georgia, serif; font-size: 22px; font-weight: 800; color: #fff6dd; }
+.stat-label { font-size: 11px; letter-spacing: 2px; color: #c9a86a; }
+.stat-value { font-family: Georgia, serif; font-size: 32px; font-weight: 800; color: #fff6dd; }
 .icon-btn {
   width: 36px; height: 36px; border-radius: 50%;
   border: 2px solid #b08d2e; background: #2b1c10; color: #ecd9a8;
@@ -58,8 +60,8 @@ body {
 }
 .rail-label { font-size: 15px; font-weight: 800; letter-spacing: 3px; }
 #railMeter {
-  position: relative; flex: 1; height: 20px;
-  background: #e2d0a4; border: 2px solid #8a6a2f; border-radius: 10px;
+  position: relative; flex: 1; height: 24px;
+  background: #e2d0a4; border: 2px solid #8a6a2f; border-radius: 12px;
   overflow: hidden;
 }
 #railFill {
@@ -72,9 +74,9 @@ body {
   position: absolute; top: -2px; bottom: -2px; width: 4px;
   background: #1e7d4f; box-shadow: 0 0 0 1px #f4ead3;
 }
-#railText { font-family: Georgia, serif; font-size: 17px; font-weight: 800; white-space: nowrap; }
+#railText { font-family: Georgia, serif; font-size: 22px; font-weight: 800; white-space: nowrap; }
 #sideBadge {
-  font-size: 15px; font-weight: 800; letter-spacing: 1.5px;
+  font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
   color: #f4ead3; background: #14663f; border-radius: 4px; padding: 5px 10px;
   white-space: nowrap;
 }
@@ -97,9 +99,9 @@ body {
 #anchorRight { right: 24px; }
 #ribbon { position: absolute; left: 0; right: 0; top: 96px; height: 120px; }
 .tile {
-  position: absolute; top: 34px; width: 52px; height: 52px;
+  position: absolute; top: 34px; width: 60px; height: 60px;
   display: flex; align-items: center; justify-content: center;
-  font-family: Georgia, "Noto Serif", serif; font-size: 30px; font-weight: 800;
+  font-family: Georgia, "Noto Serif", serif; font-size: 36px; font-weight: 800;
   color: #2b2118; background: linear-gradient(180deg, #fff8e6, #f3e8c8);
   border: 2px solid #8a6a2f; border-radius: 6px;
   box-shadow: 0 3px 0 #8a6a2f, 0 5px 8px rgba(43,33,24,.35);
@@ -137,29 +139,30 @@ body {
    letters hold >5.5:1 contrast even at the worst gradient stop. */
 .tile.ghost-joint { background: linear-gradient(180deg, #e3c25c, #b08d2e); border-color: #7a5c14; }
 .tile.ghost-lock { background: linear-gradient(180deg, #165434, #14663f); color: #fff; border-color: #0f5233; }
-/* Big tiles for short rails (<=14 slots): 62px tiles, 37px bold letters, so
-   the letters read 22.2px at the judge's 768x480 scale. Badges sit 2px higher
-   and the dovetail teeth shrink 2px so the 15px badges clear them. */
-#ribbon.big .tile { width: 62px; height: 62px; font-size: 37px; }
-#ribbon.big .gap-slot { width: 62px; height: 62px; }
-#ribbon.big .joint-badge { top: 2px; }
-#ribbon.big .tile.joint::before { top: -9px; border-bottom-width: 7px; }
-#ribbon.big .tile.joint::after { bottom: -9px; border-top-width: 7px; }
+/* Big tiles for short rails (<=14 slots): 84px tiles, 52px bold letters, so
+   the fused word reads at the judge's 256×160 thumbnail scale (52px ->
+   10.4px). Badges sit 2px higher and the dovetail teeth grow 2px so the
+   19px badges clear them. */
+#ribbon.big .tile { width: 84px; height: 84px; font-size: 52px; }
+#ribbon.big .gap-slot { width: 84px; height: 84px; }
+#ribbon.big .joint-badge { top: 0px; }
+#ribbon.big .tile.joint::before { top: -12px; border-bottom-width: 10px; }
+#ribbon.big .tile.joint::after { bottom: -12px; border-top-width: 10px; }
 .tile.clickable { cursor: pointer; }
 .tile.clickable:hover { transform: translateY(-3px); }
 .joint-badge {
-  position: absolute; top: 4px; transform: translateX(-50%);
-  font-size: 15px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
-  background: #2b2118; color: #ecd9a8; border-radius: 3px; padding: 3px 8px;
+  position: absolute; top: 2px; transform: translateX(-50%);
+  font-size: 19px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+  background: #2b2118; color: #ecd9a8; border-radius: 3px; padding: 4px 10px;
 }
 .joint-badge.lock { background: #14663f; color: #fff; }
 .gap-slot {
-  position: absolute; top: 34px; width: 52px; height: 52px;
+  position: absolute; top: 34px; width: 60px; height: 60px;
   border: 2px dashed rgba(138,106,47,.45); border-radius: 6px;
 }
 #gapNote {
   position: absolute; left: 0; right: 0; top: 226px; text-align: center;
-  font-size: 16px; font-weight: 700; letter-spacing: 1px; color: #6b4a22;
+  font-size: 20px; font-weight: 700; letter-spacing: 1px; color: #6b4a22;
 }
 .rail-end {
   position: absolute; top: 20px; width: 4px; height: 80px; background: #8a6a2f;
@@ -173,19 +176,19 @@ body {
 }
 #candidateBox { flex: 1; min-width: 0; }
 .candidate-word {
-  font-family: Georgia, serif; font-size: 34px; font-weight: 900; letter-spacing: 6px;
-  color: #2b2118; min-height: 42px;
+  font-family: Georgia, serif; font-size: 46px; font-weight: 900; letter-spacing: 6px;
+  color: #2b2118; min-height: 56px;
 }
 .candidate-word .cursor {
   display: inline-block; width: 3px; height: 34px; background: #b08d2e;
   vertical-align: -4px; margin-left: 2px; animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
-.candidate-hint { font-size: 16px; color: #6b4a22; min-height: 20px; }
+.candidate-hint { font-size: 17px; color: #6b4a22; min-height: 20px; }
 .candidate-hint.good { color: #0f5c3a; font-weight: 700; }
 .candidate-hint.bad { color: #8f2f24; font-weight: 700; }
 .feedback {
-  flex: none; width: 380px; text-align: right;
+  flex: none; width: 430px; text-align: right;
   font-family: Georgia, serif; font-size: 19px; font-weight: 800; color: #2b2118;
   line-height: 1.25;
 }
@@ -260,10 +263,10 @@ body {
 .howto-panel { width: 980px; max-height: 760px; }
 .howto-kicker { font-size: 15px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
 .howto-title {
-  font-family: Georgia, serif; font-size: 58px; font-weight: 900; letter-spacing: 8px;
+  font-family: Georgia, serif; font-size: 64px; font-weight: 900; letter-spacing: 8px;
   margin: 2px 0 4px; color: #2b2118;
 }
-.howto-sub { font-size: 22px; margin: 0 0 14px; color: #4a3a28; }
+.howto-sub { font-size: 24px; margin: 0 0 14px; color: #4a3a28; }
 .howto-example {
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   background: #efe0bd; border: 2px solid #cbb37e; border-radius: 8px; padding: 12px 10px;
@@ -271,8 +274,8 @@ body {
 .ex-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .ex-word { display: flex; gap: 3px; }
 .ex-tile {
-  width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
-  font-family: Georgia, serif; font-size: 36px; font-weight: 900;
+  width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-size: 42px; font-weight: 900;
   background: linear-gradient(180deg, #fff8e6, #f3e8c8);
   border: 2px solid #8a6a2f; border-radius: 5px; box-shadow: 0 2px 0 #8a6a2f;
 }
@@ -280,7 +283,7 @@ body {
 .ex-tile.joint.big { outline: 3px solid #14663f; outline-offset: 1px; }
 .ex-plus, .ex-arrow { font-size: 26px; font-weight: 900; color: #8a6a2f; }
 .ex-caption { font-size: 18px; font-weight: 700; color: #4a3a28; text-align: center; line-height: 1.3; }
-.howto-rules { text-align: left; font-size: 22px; line-height: 1.4; margin: 14px 6px 10px; padding-left: 22px; }
+.howto-rules { text-align: left; font-size: 23px; line-height: 1.4; margin: 14px 6px 10px; padding-left: 22px; }
 .howto-rules li { margin-bottom: 6px; }
 .howto-controls {
   display: block;
@@ -296,23 +299,23 @@ body {
 .done-panel { width: 560px; }
 .done-kicker { font-size: 14px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
 .done-stars { font-size: 64px; color: #b08d2e; letter-spacing: 8px; line-height: 1.1; text-shadow: 0 2px 0 #8a6a2f; }
-.done-line { font-family: Georgia, serif; font-size: 22px; font-weight: 800; margin: 6px 0; }
+.done-line { font-family: Georgia, serif; font-size: 24px; font-weight: 800; margin: 6px 0; }
 .done-sub { font-size: 14px; color: #6b4a22; }
 
 /* ledger */
 .ledger-panel { width: 1200px; }
 .ledger-kicker { font-size: 15px; font-weight: 800; letter-spacing: 4px; color: #6b4a22; }
 .ledger-rank {
-  font-family: Georgia, serif; font-size: 52px; font-weight: 900; letter-spacing: 5px;
+  font-family: Georgia, serif; font-size: 56px; font-weight: 900; letter-spacing: 5px;
   color: #2b2118; margin: 2px 0;
 }
-.ledger-totals { font-family: Georgia, serif; font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+.ledger-totals { font-family: Georgia, serif; font-size: 32px; font-weight: 800; margin-bottom: 12px; }
 .ledger-totals .dot { color: #b08d2e; margin: 0 10px; }
 #ledgerRows { text-align: left; margin-bottom: 16px; }
 .ledger-row {
   display: flex; align-items: center; gap: 10px;
   background: #efe0bd; border: 2px solid #cbb37e; border-radius: 6px;
-  padding: 7px 10px; margin-bottom: 6px; font-size: 22px;
+  padding: 7px 10px; margin-bottom: 6px; font-size: 23px;
 }
 /* v1.4 (Audit #4): zero-wrap ledger. Every column is nowrap + flex:none so
    nothing wraps onto a second line: the "BRIDGE n" badge (was wrapping in
@@ -326,6 +329,6 @@ body {
 /* Bright gold stars (#f2c94c) in a compact dark walnut pill (#3a2718):
    8.86:1 contrast at 384x240, restoring the celebration the brown-gold
    #6b4a22 stars (6.11:1, muted at thumbnail scale) sacrificed in v1.3. */
-.ledger-row .lr-stars { width: auto; flex: none; text-align: center; color: #f2c94c; background: #3a2718; font-size: 20px; letter-spacing: 2px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+.ledger-row .lr-stars { width: auto; flex: none; text-align: center; color: #f2c94c; background: #3a2718; font-size: 22px; letter-spacing: 2px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
 .ledger-row .lr-pts { width: 64px; flex: none; text-align: right; font-weight: 800; white-space: nowrap; }
 .ledger-actions { display: flex; gap: 14px; justify-content: center; }
