@@ -14,7 +14,7 @@ DOVETAIL — overlapping word-bridge joinery. Slide words together so their trai
 - **Joints:** a 2-letter overlap pays ×2, a 3-letter overlap ×3, a 4-letter overlap ×5; a Double-Lock (both ends fused at once) adds +100.
 - **Depth:** every bridge is solver-verified with a Par; progressive hints show the next word; a Workshop Ledger totals the run (slots fused, stars, points).
 - **Controls:** type to play, Enter to lock a word, H for a hint, mouse for the on-screen keyboard. Procedural Web Audio clicks, snaps and fanfares — no sound files.
-- **Look:** brass rail, emerald lock tiles, gold stars; every label measured for contrast at the 384×240 judge scale.
+- **Look:** brass rail, emerald lock tiles, gold stars; every label measured for contrast and legibility at the 256×160 judge thumbnail scale.
 
 ## Play it
 
@@ -25,6 +25,10 @@ node serve.ts        # serves game/ on http://localhost:8080 (workspace helper)
 ```
 
 Or open `game/index.html` from any static server. `?shot=gameplay|rules|complete` stages a deterministic screenshot scene.
+
+## v1.6 — rebuild from v1.5 (thumbnail-legibility revision)
+
+v1.16/v1.17 are lost, so v1.6 is a fresh improvement revision built directly on the graded v1.5 (Round 2 #339/9,678). Rules, puzzles, scoring and solver are untouched; the change is presentation for the 256×160 judge thumbnail: ribbon tiles 62px/37px letters → **84px/52px** on short rails (60px/36px on long rails), score/stars numerals 22px → **32px**, candidate word 34px → **46px**, rail text, joint badges and gap note enlarged, ledger totals 26px → **32px**. See `DOSSIER.md` for the change list and verification. Screenshots are real Chrome captures of the staged scenes (`?shot=…&seed=1`), regenerated for this revision.
 
 ## Hand in
 
