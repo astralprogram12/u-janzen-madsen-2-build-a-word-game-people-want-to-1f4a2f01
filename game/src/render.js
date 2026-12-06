@@ -7,10 +7,10 @@
  * Layout math (slots, not pixels): the left chain starts at slot 0, the right
  * chain ends at the last rail slot, and when the bridge closes the two chains
  * merge with their closing overlap. Tile size depends on the rail: short
- * rails (<=14 slots — Bridges 1–3) get big 62px tiles on a 66px pitch with
- * 37px letters, so the letters stay legible at the judge's 768×480 (0.6×)
- * scale (37px → 22.2px); long rails (Bridges 4–5, 19–20 slots) keep 52px
- * tiles on a 56px pitch so the ribbon still fits the 1280px stage. Purely
+ * rails (<=14 slots — Bridges 1–3) get big 84px tiles on a 90px pitch with
+ * 52px letters, so the fused word reads at the judge's 256x160 thumbnail
+ * scale (52px -> 10.4px); long rails (Bridges 4–5, 19–20 slots) keep 60px
+ * tiles on a 62px pitch so the ribbon still fits the 1280px stage. Purely
  * visual — no rule, scoring or puzzle change.
  */
 import { dovetailOverlap, jointGrade } from './joinery.js';
@@ -22,10 +22,10 @@ import { cleanWord } from './lexicon.js';
 
 /** Tile geometry for a rail: {tile, pitch}. Long-rail defaults below. */
 export function tileGeometry(rail) {
-  return rail <= 14 ? { tile: 62, pitch: 66 } : { tile: 52, pitch: 56 };
+  return rail <= 14 ? { tile: 84, pitch: 90 } : { tile: 60, pitch: 62 };
 }
-export const TILE = 52;
-export const PITCH = 56;
+export const TILE = 60;
+export const PITCH = 62;
 
 /** Slot offset that centres a `rail`-slot ribbon in the 1280px stage. */
 export function ribbonOffset(rail) {
@@ -282,7 +282,7 @@ export function layoutBridge(bridge) {
     }
   }
 
-  return { tiles, badges, gaps, offset, rail, tile, pitch: PITCH, bigTiles: tile > 52, isDoubleLock };
+  return { tiles, badges, gaps, offset, rail, tile, pitch: PITCH, bigTiles: tile > 60, isDoubleLock };
 }
 
 /** Escape a string for innerHTML. */
